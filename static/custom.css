@@ -1,0 +1,50 @@
+:root {
+    --bg-beige: #F4F1EA;
+    --primary-blue: #005B96;
+    --primary-blue-hover: #004470;
+    --text-dark: #2C3E50;
+    --card-radius: 16px;
+    --input-radius: 10px;
+}
+
+body {
+    background-color: var(--bg-beige) !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+}
+
+.card {
+    border-radius: var(--card-radius) !important;
+    border: none !important;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background-color: var(--primary-blue) !important;
+    border-color: var(--primary-blue) !important;
+    border-radius: var(--input-radius) !important;
+    font-weight: 500;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-blue-hover) !important;
+}
+
+.form-control, .form-select {
+    border-radius: var(--input-radius) !important;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+}
+
+.sidebar {
+    background-color: #ffffff;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+}
+.sidebar a { color: var(--text-dark); border-radius: var(--input-radius); }
+.sidebar a:hover, .sidebar a.active { background-color: var(--bg-beige); color: var(--primary-blue); font-weight: bold; }

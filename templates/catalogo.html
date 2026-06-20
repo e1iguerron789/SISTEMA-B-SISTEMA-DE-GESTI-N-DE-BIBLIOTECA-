@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-bottom py-3">
+        <h4 class="mb-0 text-secondary">Panel de Control de Inventario y Multas</h4>
+    </div>
+    <div class="card-body">
+        <p class="text-muted mb-4">A continuación se listan los registros actuales de los alumnos en la biblioteca.</p>
+        
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">Código de Alumno</th>
+                        <th scope="col">Estado de Cuenta / Deuda</th>
+                        <th scope="col" class="text-center">Acción Administrativa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registro in registros %}
+                    <tr>
+                        <td class="fw-bold">{{ registro[0] }}</td>
+                        <td>
+                            {% if 'Sin deudas' in registro[1] %}
+                                <span class="badge bg-success">{{ registro[1] }}</span>
+                            {% else %}
+                                <span class="badge bg-danger">{{ registro[1] }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-outline-secondary btn-sm" disabled>Modificar (Fase 2)</button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">No existen registros en la base de datos aislada.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

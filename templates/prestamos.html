@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="pt-2 mb-4">
+    <h3 class="fw-bold">Gestión de Préstamos</h3>
+    <p class="text-muted">Registro de salidas y control de libros circulantes.</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="fw-bold border-bottom pb-2 mb-3">Registrar Salida</h5>
+                <form method="POST" action="{{ url_for('prestamos') }}">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Matrícula del Lector</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Libro Solicitado</label>
+                        <select class="form-select" name="libro_id" required>
+                            <option value="">Seleccione un libro...</option>
+                            {% for lib in disponibles %}
+                                <option value="{{ lib.id }}">{{ lib.titulo }} ({{ lib.isbn }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Desde</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-bold">Hasta</label>
+                            <input type="date" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100"><i class="bi bi-save me-1"></i> Autorizar Préstamo</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="fw-bold border-bottom pb-2 mb-3">Préstamos en Curso (Sin Mora)</h5>
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead class="table-light text-muted small">
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Libro</th>
+                                <th>Fecha Límite</th>
+                                <th class="text-center">Estado</th>
+                                <th class="text-center">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for p in prestamos %}
+                            <tr>
+                                <td>
+                                    <strong>{{ p.alumno }}</strong><br>
+                                    <small class="text-muted">{{ p.matricula }}</small>
+                                </td>
+                                <td>{{ p.libro }}</td>
+                                <td>{{ p.fecha_limite }}</td>
+                                <td class="text-center"><span class="badge bg-success">A Tiempo</span></td>
+                                <td class="text-center"><button class="btn btn-sm btn-outline-primary">Devolver</button></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="5" class="text-center text-muted">No hay préstamos activos.</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

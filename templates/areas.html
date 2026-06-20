@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 pt-2">
+    <h3 class="fw-bold">Catálogo Bibliográfico</h3>
+    <a href="{{ url_for('nuevo_libro') }}" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i> Registrar Libro</a>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-3">
+        <a href="{{ url_for('areas', area_id=0) }}" class="text-decoration-none">
+            <div class="card card-hover h-100 p-3 text-center border-0 {% if area_actual == 'Todos los Libros' %}bg-light shadow-none{% endif %}">
+                <i class="bi bi-collection fs-1 mb-2 text-secondary"></i>
+                <h6 class="text-dark fw-bold">Ver Todos</h6>
+            </div>
+        </a>
+    </div>
+    {% for area in areas %}
+    <div class="col-md-3">
+        <a href="{{ url_for('areas', area_id=area.id) }}" class="text-decoration-none">
+            <div class="card card-hover h-100 p-3 text-center border-0 {% if area_actual == area.nombre %}bg-light shadow-none{% endif %}">
+                <i class="bi {{ area.icono }} fs-1 mb-2" style="color: var(--primary-blue);"></i>
+                <h6 class="text-dark fw-bold">{{ area.nombre }}</h6>
+                <small class="text-muted">{{ area.cantidad }} Títulos</small>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<h5 class="fw-bold mb-3 border-bottom pb-2">Mostrando: <span style="color: var(--primary-blue);">{{ area_actual }}</span></h5>
+<div class="row">
+    {% for libro in libros %}
+    <div class="col-md-3 mb-4">
+        <div class="card card-hover h-100">
+            <img src="{{ libro.foto }}" class="card-img-top p-3" alt="Portada" style="height: 250px; object-fit: contain; background-color: #f8f9fa;">
+            <div class="card-body">
+                <h6 class="fw-bold text-truncate" title="{{ libro.titulo }}">{{ libro.titulo }}</h6>
+                <p class="text-muted small mb-1">{{ libro.autor }}</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="badge {% if libro.estado == 'Disponible' %}bg-success{% else %}bg-secondary{% endif %}">{{ libro.estado }}</span>
+                    <small class="text-muted">ISBN: {{ libro.isbn[-4:] }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 90vh;">
+    <div class="col-md-5">
+        <div class="card p-4">
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold">Registro de Nuevo Lector</h3>
+                    <p class="text-muted small">Complete los datos para acceder a la biblioteca.</p>
+                </div>
+                <form method="POST" action="{{ url_for('registro') }}">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Nombres</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Apellidos</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Matrícula o ID de Identificación</label>
+                        <input type="text" class="form-control" placeholder="Ej. ALU-2026" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Correo Institucional</label>
+                        <input type="email" class="form-control" placeholder="usuario@educonnect.edu" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold">Contraseña Segura</label>
+                        <input type="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">Registrar Usuario</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('login') }}" class="text-decoration-none small text-muted">Volver al inicio de sesión</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
